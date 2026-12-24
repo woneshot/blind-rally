@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="webbing"]
+albedo_color = Color(0.68, 0.19, 0.045, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.63, 0.68, 0.69, 1)
+metallic = 0.84
+roughness = 0.32
+
+[sub_resource type="CylinderMesh" id="cord"]
+top_radius = 0.0022
+bottom_radius = 0.0022
+height = 0.265
+radial_segments = 8
+material = SubResource("silver")
+
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.010
+outer_radius = 0.013
+rings = 16
+ring_segments = 8
+material = SubResource("silver")
+
+[sub_resource type="BoxMesh" id="tag"]
+size = Vector3(0.041, 0.082, 0.006)
+material = SubResource("webbing")
+
+[node name="RallyTag" type="Node3D"]
+position = Vector3(0.055, 1.823, -0.653)
+
+[node name="Lanyard" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.1325, 0)
+mesh = SubResource("cord")
+
+[node name="SplitRing" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.272, 0)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("ring")
+
+[node name="Tag" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.32, 0)
+mesh = SubResource("tag")
+
+[node name="Number" type="Label3D" parent="Tag"]
+position = Vector3(0, 0, 0.0036)
+font_size = 38
+pixel_size = 0.00065
+text = "16"
+outline_size = 0

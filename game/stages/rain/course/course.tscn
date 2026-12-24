@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stages/rain/course/terrain.scn" id="1_bfjtl"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/road.scn" id="2_fp5lc"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/water.scn" id="3_ghhow"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/vegetation.scn" id="4_8s3m6"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/roadside.scn" id="5_vnoqg"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/bridge.scn" id="6_0mc6c"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/barn.scn" id="7_3wjkx"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/start_gate.scn" id="8_mg767"]
+[ext_resource type="PackedScene" path="res://stages/rain/course/finish_gate.scn" id="9_7rge3"]
+
+[node name="Course" type="Node3D" unique_id=1549239421]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1183828584 instance=ExtResource("1_bfjtl")]
+
+[node name="RoadAndVerge" type="Node3D" parent="." unique_id=1225941506 instance=ExtResource("2_fp5lc")]
+
+[node name="RiversAndFords" type="Node3D" parent="." unique_id=1695392301 instance=ExtResource("3_ghhow")]
+
+[node name="Forest" type="Node3D" parent="." unique_id=1535245609 instance=ExtResource("4_8s3m6")]
+
+[node name="RoadsideProps" type="Node3D" parent="." unique_id=163919197 instance=ExtResource("5_vnoqg")]
+
+[node name="Bridge" type="Node3D" parent="." unique_id=1593458326 instance=ExtResource("6_0mc6c")]
+
+[node name="RedBarn" type="Node3D" parent="." unique_id=1746030413 instance=ExtResource("7_3wjkx")]
+transform = Transform3D(0.8651618, 0, 0.50149286, 0, 1, 0, -0.50149286, 0, 0.8651618, -252.554, -5.643942, -1073.5747)
+
+[node name="StartGate" type="Node3D" parent="." unique_id=2141222637 instance=ExtResource("8_mg767")]
+
+[node name="FinishGate" type="Node3D" parent="." unique_id=1739075833 instance=ExtResource("9_7rge3")]
+transform = Transform3D(0.9926322, 0, -0.121166684, 0, 1, 0, 0.121166684, 0, 0.9926322, 443.1757, -1.0651891, -3051.784)

@@ -1,0 +1,15 @@
+# Godot cache and generated files
+game/.godot/
+
+# Exported builds are attached to GitHub Releases
+game/build/*
+!game/build/.gdignore
+!game/build/ATTRIBUTION.txt
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

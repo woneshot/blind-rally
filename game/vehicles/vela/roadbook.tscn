@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="binding"]
+albedo_color = Color(0.065, 0.106, 0.090, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.94, 0.88, 0.71, 1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="clip"]
+albedo_color = Color(0.53, 0.57, 0.54, 1)
+metallic = 0.67
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="clipboard"]
+size = Vector3(0.389, 0.493, 0.018)
+material = SubResource("binding")
+
+[sub_resource type="BoxMesh" id="sheets"]
+size = Vector3(0.361, 0.467, 0.005)
+material = SubResource("paper")
+
+[sub_resource type="BoxMesh" id="clip_mesh"]
+size = Vector3(0.13, 0.017, 0.017)
+material = SubResource("clip")
+
+[sub_resource type="StandardMaterial3D" id="pencil"]
+albedo_color = Color(0.57, 0.54, 0.42, 1)
+roughness = 1.0
+
+[sub_resource type="QuadMesh" id="rule"]
+size = Vector2(0.267, 0.0015)
+material = SubResource("pencil")
+
+[node name="Roadbook" type="Node3D"]
+position = Vector3(0.37, 0.876, -0.21)
+rotation_degrees = Vector3(-50, 0, 0)
+
+[node name="Clipboard" type="MeshInstance3D" parent="."]
+mesh = SubResource("clipboard")
+
+[node name="Sheets" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.001, 0.010)
+mesh = SubResource("sheets")
+
+[node name="Scope" type="Label3D" parent="."]
+position = Vector3(0, 0.157, 0.014)
+text = "ДОРОЖНАЯ КНИГА"
+font_size = 36
+pixel_size = 0.00070
+outline_size = 0
+modulate = Color(0.16, 0.27, 0.21, 1)
+layers = 128
+
+[node name="StageInk" type="Label3D" parent="."]
+position = Vector3(0, 0.113, 0.014)
+text = "СУ 01  /  ЛЕСНОЙ"
+font_size = 30
+pixel_size = 0.00055
+outline_size = 0
+modulate = Color(0.48, 0.24, 0.14, 1)
+layers = 128
+
+[node name="NoteRule1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.051, 0.0132)
+layers = 128
+mesh = SubResource("rule")
+
+[node name="NoteRule2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.009, 0.0132)
+layers = 128
+mesh = SubResource("rule")
+
+[node name="NoteRule3" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.033, 0.0132)
+layers = 128
+mesh = SubResource("rule")
+
+[node name="NoteRule4" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.075, 0.0132)
+layers = 128
+mesh = SubResource("rule")
+
+[node name="NoteRule5" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.117, 0.0132)
+layers = 128
+mesh = SubResource("rule")
+
+[node name="Clip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.229, 0.019)
+mesh = SubResource("clip_mesh")
+
+[node name="MapSurface" type="Node3D" parent="."]
+position = Vector3(0, -0.004, 0.0145)

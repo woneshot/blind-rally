@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://vehicles/vela/cockpit.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://vehicles/vela/exterior.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/crew/cabin_crew.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://vehicles/vela/roadbook.tscn" id="4"]
+
+[ext_resource type="PackedScene" path="res://vehicles/vela/rally_tag.tscn" id="5"]
+
+[node name="Car" type="Node3D"]
+
+[node name="Cockpit" parent="." instance=ExtResource("1")]
+
+[node name="Exterior" parent="." instance=ExtResource("2")]
+
+[node name="Crew" parent="." instance=ExtResource("3")]
+
+[node name="Roadbook" parent="." instance=ExtResource("4")]
+
+[node name="RallyTag" parent="." instance=ExtResource("5")]
+
+[node name="DriverEyes" type="Camera3D" parent="."]
+position = Vector3(-0.37, 1.25, 0.25)
+rotation_degrees = Vector3(-4, 0, 0)
+current = true
+cull_mask = 1048567
+near = 0.04
+far = 470
+fov = 72

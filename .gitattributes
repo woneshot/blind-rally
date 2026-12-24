@@ -1,0 +1,2 @@
+# Normalize EOL for text files while keeping binary assets untouched.
+* text=auto eol=lf

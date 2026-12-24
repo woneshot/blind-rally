@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.047, 0.063, 0.069, 1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="boot"]
+albedo_color = Color(0.10, 0.115, 0.119, 1)
+roughness = 0.89
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.28, 0.29, 0.28, 1)
+metallic = 0.65
+roughness = 0.43
+
+[sub_resource type="BoxMesh" id="floor"]
+material = SubResource("mat")
+size = Vector3(1.61, 0.095, 2.05)
+
+[sub_resource type="BoxMesh" id="tunnel"]
+material = SubResource("boot")
+size = Vector3(0.255, 0.18, 1.35)
+
+[sub_resource type="CylinderMesh" id="shaft"]
+material = SubResource("metal")
+height = 0.19
+top_radius = 0.012
+bottom_radius = 0.015
+
+[sub_resource type="SphereMesh" id="knob"]
+material = SubResource("boot")
+radius = 0.034
+height = 0.064
+
+[sub_resource type="BoxMesh" id="handbrake"]
+material = SubResource("boot")
+size = Vector3(0.051, 0.052, 0.235)
+
+[sub_resource type="BoxMesh" id="rear_bulkhead"]
+material = SubResource("mat")
+size = Vector3(1.54, 0.58, 0.08)
+
+[node name="Footwell" type="Node3D"]
+
+[node name="FloorPan" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, -0.17)
+mesh = SubResource("floor")
+cast_shadow = 0
+
+[node name="TransmissionTunnel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.505, -0.21)
+mesh = SubResource("tunnel")
+
+[node name="RearBulkhead" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.67, 0.8)
+mesh = SubResource("rear_bulkhead")
+
+[node name="GearLever" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.673, -0.38)
+rotation_degrees = Vector3(10, 0, 0)
+mesh = SubResource("shaft")
+
+[node name="GearKnob" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.764, -0.366)
+mesh = SubResource("knob")
+
+[node name="Handbrake" type="Node3D" parent="."]
+position = Vector3(0.052, 0.608, 0.20)
+
+[node name="Handle" type="MeshInstance3D" parent="Handbrake"]
+position = Vector3(0, 0.025, -0.10)
+mesh = SubResource("handbrake")
+
+[node name="CrewFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.69, -0.24)
+omni_range = 1.46
+light_color = Color(0.92, 0.89, 0.84, 1)
+light_energy = 0.30

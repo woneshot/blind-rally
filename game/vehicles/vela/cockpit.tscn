@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vela/cockpit3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://vehicles/vela/model/vela_16v.glb" id="2"]
+[ext_resource type="PackedScene" path="res://vehicles/vela/footwell.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://vehicles/vela/cabin_shell.tscn" id="4"]
+
+[node name="Cockpit" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Footwell" parent="." instance=ExtResource("3")]
+
+[node name="CabinShell" parent="." instance=ExtResource("4")]
+
+[node name="InstrumentFill" type="OmniLight3D" parent="."]
+position = Vector3(-0.39, 1.09, -0.29)
+light_color = Color(1, 0.902, 0.757, 1)
+light_energy = 0.48
+light_specular = 0.24
+omni_range = 0.57
+
+[editable path="Model"]

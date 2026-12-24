@@ -1,0 +1,28 @@
+Rally runtime attribution
+
+Godot Engine 4.7.2 — MIT License. Copyright 2014-present Godot Engine contributors.
+License: https://godotengine.org/license/
+
+Third-party audio asset credits:
+
+Audio source: Racing car engine sound loops, domasx2 (OpenGameArt.org)
+File used: engine_loop_0.wav (published filename: loop_0.wav)
+Source: https://opengameart.org/content/racing-car-engine-sound-loops
+License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+The author says the loops were made from a public-domain recording. The source page identifies CC0. The sample is looped and its playback pitch is smoothed from the game's RPM state.
+Additional Mixkit sound effects (downloaded and converted to mono 22.05 kHz PCM WAV; Mixkit Sound Effects Free License permits modification and use in video games; attribution not required):
+- engine_accel.wav — “Fast car drive by”, Mixkit SFX 1561, https://mixkit.co/free-sound-effects/race-car/
+- crash_impact.wav — “Car explosion debris”, Mixkit SFX 719, https://mixkit.co/free-sound-effects/car/
+- glass_break.wav — “Car window breaking”, Mixkit SFX 817, https://mixkit.co/free-sound-effects/car/
+- water_splash.wav — “Water splash”, Mixkit SFX 2826, https://mixkit.co/free-sound-effects/water/
+- car_start_accel.wav — “Cars starting”, Mixkit SFX 1565, https://mixkit.co/free-sound-effects/car/
+- metal_clank.wav — “Gear metallic lock sound”, Mixkit SFX 2160, https://mixkit.co/free-sound-effects/metal/
+- metal_hit.wav — “Metal hammer hit”, Mixkit SFX 2858, https://mixkit.co/free-sound-effects/metal/
+License: https://mixkit.co/license/modal/sfxFree/
+- tire_skid.wav — screeching tyres / tires, johnnydekk, Freesound sample 614627, CC0 1.0, https://freesound.org/people/johnnydekk/sounds/614627/ (2-second HQ preview excerpt, converted to mono 22.05 kHz PCM WAV).
+
+Additional focused car audio (HQ Freesound previews, converted to mono 22.05 kHz PCM WAV):
+- turbo_bov.wav — “Turbo Spooling and Blow Off”, EwanPenman11, Freesound 659544, CC0 1.0, https://freesound.org/people/EwanPenman11/sounds/659544/ (real car pass with audible turbo blow-off).
+- engine_under_load.wav — “Import car revs on Chassis Dyno with Turbo”, editboy23, Freesound 496171, CC0 1.0, https://freesound.org/people/editboy23/sounds/496171/ (Toyota Supra dyno revs with turbo whistle; 8-second excerpt).
+- tire_water_splash.wav — “Water Puddle Splash”, cookies+policy, Freesound 563021, CC0 1.0, https://freesound.org/people/cookies%2Bpolicy/sounds/563021/ (artificial tire/water-puddle composite; 2.5-second excerpt).
+

@@ -1,0 +1,350 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://vehicles/crew/cabin_crew.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="driver"]
+albedo_color = Color(0.18, 0.28, 0.31, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="navigator"]
+albedo_color = Color(0.52, 0.24, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.055, 0.065, 0.07, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="helmet"]
+albedo_color = Color(0.71, 0.72, 0.65, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.71, 0.47, 0.34, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.89, 0.88, 0.8, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="iris"]
+albedo_color = Color(0.14, 0.29, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="black"]
+albedo_color = Color(0.025, 0.028, 0.03, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="strap"]
+albedo_color = Color(0.11, 0.12, 0.12, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="accent"]
+albedo_color = Color(0.83, 0.65, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="sphere"]
+radius = 0.5
+height = 1.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="box"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="helmet_driver"]
+albedo_color = Color(0.63, 0.69, 0.67, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="helmet_navigator"]
+albedo_color = Color(0.56, 0.32, 0.23, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="visor_trim"]
+albedo_color = Color(0.025, 0.031, 0.035, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="visor_glass"]
+albedo_color = Color(0.065, 0.095, 0.105, 1)
+metallic = 0.25
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="helmet_detail"]
+albedo_color = Color(0.23, 0.26, 0.25, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="helmet_sphere"]
+radius = 0.5
+height = 1.0
+radial_segments = 40
+rings = 20
+
+[node name="CabinCrew" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Driver" type="Node3D" parent="."]
+position = Vector3(-0.37, 0, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0, 0.91, 0.39)
+scale = Vector3(0.43, 0.52, 0.28)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="Collar" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0, 1.105, 0.36)
+scale = Vector3(0.26, 0.1, 0.23)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="Lap" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0, 0.66, 0.26)
+scale = Vector3(0.39, 0.17, 0.33)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="ThighL" type="MeshInstance3D" parent="Driver"]
+position = Vector3(-0.1, 0.62, 0.08)
+scale = Vector3(0.17, 0.17, 0.44)
+rotation_degrees = Vector3(8, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="UpperArmL" type="MeshInstance3D" parent="Driver"]
+position = Vector3(-0.245, 0.91, 0.32)
+scale = Vector3(0.14, 0.34, 0.14)
+rotation_degrees = Vector3(-22, 0, -12)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="ForearmL" type="MeshInstance3D" parent="Driver"]
+position = Vector3(-0.24, 0.77, 0.13)
+scale = Vector3(0.13, 0.13, 0.31)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="GloveL" type="MeshInstance3D" parent="Driver"]
+position = Vector3(-0.24, 0.75, -0.035)
+scale = Vector3(0.12, 0.1, 0.12)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="HarnessL" type="MeshInstance3D" parent="Driver"]
+position = Vector3(-0.105, 0.93, 0.235)
+scale = Vector3(0.045, 0.34, 0.025)
+rotation_degrees = Vector3(0, 0, 10)
+mesh = SubResource("box")
+material_override = SubResource("strap")
+
+[node name="ThighR" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0.1, 0.62, 0.08)
+scale = Vector3(0.17, 0.17, 0.44)
+rotation_degrees = Vector3(8, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="UpperArmR" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0.245, 0.91, 0.32)
+scale = Vector3(0.14, 0.34, 0.14)
+rotation_degrees = Vector3(-22, 0, 12)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="ForearmR" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0.24, 0.77, 0.13)
+scale = Vector3(0.13, 0.13, 0.31)
+rotation_degrees = Vector3(-12, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("driver")
+
+[node name="GloveR" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0.24, 0.75, -0.035)
+scale = Vector3(0.12, 0.1, 0.12)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="HarnessR" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0.105, 0.93, 0.235)
+scale = Vector3(0.045, 0.34, 0.025)
+rotation_degrees = Vector3(0, 0, -10)
+mesh = SubResource("box")
+material_override = SubResource("strap")
+
+[node name="Buckle" type="MeshInstance3D" parent="Driver"]
+position = Vector3(0, 0.78, 0.222)
+scale = Vector3(0.1, 0.065, 0.025)
+mesh = SubResource("box")
+material_override = SubResource("accent")
+
+[node name="Head" type="Node3D" parent="Driver"]
+position = Vector3(0, 1.25, 0.25)
+
+[node name="HelmetShell" type="MeshInstance3D" parent="Driver/Head"]
+position = Vector3(0, 0.012, 0.085)
+scale = Vector3(0.266, 0.292, 0.278)
+layers = 32
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_driver")
+
+[node name="VisorSeal" type="MeshInstance3D" parent="Driver/Head"]
+position = Vector3(0, 0.022, -0.009)
+scale = Vector3(0.236, 0.112, 0.155)
+layers = 32
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("visor_trim")
+
+[node name="Visor" type="MeshInstance3D" parent="Driver/Head"]
+position = Vector3(0, 0.024, -0.015)
+scale = Vector3(0.222, 0.088, 0.15)
+layers = 32
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("visor_glass")
+
+[node name="HingeL" type="MeshInstance3D" parent="Driver/Head"]
+position = Vector3(-0.126, 0.023, 0.055)
+scale = Vector3(0.018, 0.032, 0.032)
+layers = 32
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_detail")
+
+[node name="HingeR" type="MeshInstance3D" parent="Driver/Head"]
+position = Vector3(0.126, 0.023, 0.055)
+scale = Vector3(0.018, 0.032, 0.032)
+layers = 32
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_detail")
+
+[node name="Navigator" type="Node3D" parent="."]
+position = Vector3(0.37, 0, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0, 0.91, 0.39)
+scale = Vector3(0.43, 0.52, 0.28)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="Collar" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0, 1.105, 0.36)
+scale = Vector3(0.26, 0.1, 0.23)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="Lap" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0, 0.66, 0.26)
+scale = Vector3(0.39, 0.17, 0.33)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="ThighL" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(-0.1, 0.62, 0.08)
+scale = Vector3(0.17, 0.17, 0.44)
+rotation_degrees = Vector3(8, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="UpperArmL" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(-0.245, 0.91, 0.32)
+scale = Vector3(0.14, 0.34, 0.14)
+rotation_degrees = Vector3(-22, 0, -12)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="ForearmL" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(-0.24, 0.75, -0.01)
+scale = Vector3(0.13, 0.13, 0.54)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="GloveL" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(-0.165, 0.762, -0.30)
+scale = Vector3(0.12, 0.1, 0.12)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="HarnessL" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(-0.105, 0.93, 0.235)
+scale = Vector3(0.045, 0.34, 0.025)
+rotation_degrees = Vector3(0, 0, 10)
+mesh = SubResource("box")
+material_override = SubResource("strap")
+
+[node name="ThighR" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0.1, 0.62, 0.08)
+scale = Vector3(0.17, 0.17, 0.44)
+rotation_degrees = Vector3(8, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="UpperArmR" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0.245, 0.91, 0.32)
+scale = Vector3(0.14, 0.34, 0.14)
+rotation_degrees = Vector3(-22, 0, 12)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="ForearmR" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0.24, 0.75, -0.01)
+scale = Vector3(0.13, 0.13, 0.54)
+rotation_degrees = Vector3(0, 0, 0)
+mesh = SubResource("sphere")
+material_override = SubResource("navigator")
+
+[node name="GloveR" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0.215, 0.751, -0.30)
+scale = Vector3(0.12, 0.1, 0.12)
+mesh = SubResource("sphere")
+material_override = SubResource("dark")
+
+[node name="HarnessR" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0.105, 0.93, 0.235)
+scale = Vector3(0.045, 0.34, 0.025)
+rotation_degrees = Vector3(0, 0, -10)
+mesh = SubResource("box")
+material_override = SubResource("strap")
+
+[node name="Buckle" type="MeshInstance3D" parent="Navigator"]
+position = Vector3(0, 0.78, 0.222)
+scale = Vector3(0.1, 0.065, 0.025)
+mesh = SubResource("box")
+material_override = SubResource("accent")
+
+[node name="Head" type="Node3D" parent="Navigator"]
+position = Vector3(0, 1.25, 0.25)
+
+
+[node name="HelmetShell" type="MeshInstance3D" parent="Navigator/Head"]
+position = Vector3(0, 0.012, 0.085)
+scale = Vector3(0.266, 0.292, 0.278)
+layers = 64
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_navigator")
+
+[node name="VisorSeal" type="MeshInstance3D" parent="Navigator/Head"]
+position = Vector3(0, 0.022, -0.009)
+scale = Vector3(0.236, 0.112, 0.155)
+layers = 64
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("visor_trim")
+
+[node name="Visor" type="MeshInstance3D" parent="Navigator/Head"]
+position = Vector3(0, 0.024, -0.015)
+scale = Vector3(0.222, 0.088, 0.15)
+layers = 64
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("visor_glass")
+
+[node name="HingeL" type="MeshInstance3D" parent="Navigator/Head"]
+position = Vector3(-0.126, 0.023, 0.055)
+scale = Vector3(0.018, 0.032, 0.032)
+layers = 64
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_detail")
+
+[node name="HingeR" type="MeshInstance3D" parent="Navigator/Head"]
+position = Vector3(0.126, 0.023, 0.055)
+scale = Vector3(0.018, 0.032, 0.032)
+layers = 64
+mesh = SubResource("helmet_sphere")
+material_override = SubResource("helmet_detail")
+

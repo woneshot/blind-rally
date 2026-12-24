@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="MaterialTrim"]
+albedo_color = Color(0.079,0.096,0.096,1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="MaterialFabric"]
+albedo_color = Color(0.045,0.056,0.060,1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="MaterialPaint"]
+albedo_color = Color(0.30,0.071,0.036,1)
+roughness = 0.43
+metallic = 0.25
+
+[sub_resource type="BoxMesh" id="Rocker"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.08, 0.27, 1.72)
+
+[sub_resource type="BoxMesh" id="RearQuarter"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.07, 0.53, 0.71)
+
+[sub_resource type="BoxMesh" id="QuarterTop"]
+material = SubResource("MaterialPaint")
+size = Vector3(0.085, 0.055, 0.76)
+
+[sub_resource type="BoxMesh" id="BPillar"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.095, 0.89, 0.105)
+
+[sub_resource type="BoxMesh" id="CPillar"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.105, 0.81, 0.12)
+
+[sub_resource type="BoxMesh" id="RoofRail"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.088, 0.087, 1.53)
+
+[sub_resource type="BoxMesh" id="RoofBack"]
+material = SubResource("MaterialFabric")
+size = Vector3(1.46, 0.057, 0.79)
+
+[sub_resource type="BoxMesh" id="Header"]
+material = SubResource("MaterialTrim")
+size = Vector3(1.44, 0.053, 0.102)
+
+[sub_resource type="BoxMesh" id="ParcelShelf"]
+material = SubResource("MaterialFabric")
+size = Vector3(1.44, 0.14, 0.64)
+
+[sub_resource type="BoxMesh" id="HatchLining"]
+material = SubResource("MaterialTrim")
+size = Vector3(1.44, 0.3, 0.1)
+
+[sub_resource type="BoxMesh" id="RearFloor"]
+material = SubResource("MaterialFabric")
+size = Vector3(1.54, 0.079, 0.99)
+
+[sub_resource type="BoxMesh" id="SeatBack"]
+material = SubResource("MaterialFabric")
+size = Vector3(0.38, 0.54, 0.124)
+
+[sub_resource type="BoxMesh" id="SeatBase"]
+material = SubResource("MaterialFabric")
+size = Vector3(0.37, 0.1, 0.5)
+
+[sub_resource type="BoxMesh" id="SeatBolster"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.065, 0.43, 0.105)
+
+[sub_resource type="BoxMesh" id="Headrest"]
+material = SubResource("MaterialTrim")
+size = Vector3(0.23, 0.17, 0.1)
+
+
+[sub_resource type="StandardMaterial3D" id="SideGlassMaterial"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.47, 0.62, 0.65, 0.075)
+roughness = 0.31
+
+[node name="CabinShell" type="Node3D"]
+
+[node name="LeftDoorLower" type="MeshInstance3D" parent="."]
+position = Vector3(-0.784, 0.519, -0.16)
+mesh = SubResource("Rocker")
+cast_shadow = 0
+
+[node name="LeftRearQuarterTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-0.762, 0.685, 0.91)
+mesh = SubResource("RearQuarter")
+cast_shadow = 0
+
+[node name="LeftRearQuarterBelt" type="MeshInstance3D" parent="."]
+position = Vector3(-0.746, 0.952, 0.93)
+mesh = SubResource("QuarterTop")
+cast_shadow = 0
+
+[node name="LeftCenterPillar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.735, 1.389, 0.575)
+mesh = SubResource("BPillar")
+cast_shadow = 0
+rotation_degrees = Vector3(0, 0, -4)
+
+[node name="LeftRearPillar" type="MeshInstance3D" parent="."]
+position = Vector3(-0.69, 1.36, 1.31)
+mesh = SubResource("CPillar")
+cast_shadow = 0
+rotation_degrees = Vector3(-23, 0, -4)
+
+[node name="LeftRoofRail" type="MeshInstance3D" parent="."]
+position = Vector3(-0.735, 1.824, 0.28)
+mesh = SubResource("RoofRail")
+cast_shadow = 0
+
+[node name="LeftSeatBase" type="MeshInstance3D" parent="."]
+position = Vector3(-0.371, 0.51, 0.2)
+mesh = SubResource("SeatBase")
+cast_shadow = 0
+
+[node name="LeftSeatBack" type="MeshInstance3D" parent="."]
+position = Vector3(-0.371, 0.827, 0.46)
+mesh = SubResource("SeatBack")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, 0)
+
+[node name="LeftHeadrest" type="MeshInstance3D" parent="."]
+position = Vector3(-0.371, 1.245, 0.49)
+mesh = SubResource("Headrest")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="LeftSeatBolsterIn" type="MeshInstance3D" parent="."]
+position = Vector3(-0.186, 0.811, 0.414)
+mesh = SubResource("SeatBolster")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, 8)
+
+[node name="LeftSeatBolsterOut" type="MeshInstance3D" parent="."]
+position = Vector3(-0.556, 0.811, 0.414)
+mesh = SubResource("SeatBolster")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, -8)
+
+[node name="RightDoorLower" type="MeshInstance3D" parent="."]
+position = Vector3(0.784, 0.519, -0.16)
+mesh = SubResource("Rocker")
+cast_shadow = 0
+
+[node name="RightRearQuarterTrim" type="MeshInstance3D" parent="."]
+position = Vector3(0.762, 0.685, 0.91)
+mesh = SubResource("RearQuarter")
+cast_shadow = 0
+
+[node name="RightRearQuarterBelt" type="MeshInstance3D" parent="."]
+position = Vector3(0.746, 0.952, 0.93)
+mesh = SubResource("QuarterTop")
+cast_shadow = 0
+
+[node name="RightCenterPillar" type="MeshInstance3D" parent="."]
+position = Vector3(0.735, 1.389, 0.575)
+mesh = SubResource("BPillar")
+cast_shadow = 0
+rotation_degrees = Vector3(0, 0, 4)
+
+[node name="RightRearPillar" type="MeshInstance3D" parent="."]
+position = Vector3(0.69, 1.36, 1.31)
+mesh = SubResource("CPillar")
+cast_shadow = 0
+rotation_degrees = Vector3(-23, 0, 4)
+
+[node name="RightRoofRail" type="MeshInstance3D" parent="."]
+position = Vector3(0.735, 1.824, 0.28)
+mesh = SubResource("RoofRail")
+cast_shadow = 0
+
+[node name="RightSeatBase" type="MeshInstance3D" parent="."]
+position = Vector3(0.371, 0.51, 0.2)
+mesh = SubResource("SeatBase")
+cast_shadow = 0
+
+[node name="RightSeatBack" type="MeshInstance3D" parent="."]
+position = Vector3(0.371, 0.827, 0.46)
+mesh = SubResource("SeatBack")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, 0)
+
+[node name="RightHeadrest" type="MeshInstance3D" parent="."]
+position = Vector3(0.371, 1.245, 0.49)
+mesh = SubResource("Headrest")
+rotation_degrees = Vector3(0, 0, 90)
+cast_shadow = 0
+
+[node name="RightSeatBolsterIn" type="MeshInstance3D" parent="."]
+position = Vector3(0.186, 0.811, 0.414)
+mesh = SubResource("SeatBolster")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, -8)
+
+[node name="RightSeatBolsterOut" type="MeshInstance3D" parent="."]
+position = Vector3(0.556, 0.811, 0.414)
+mesh = SubResource("SeatBolster")
+cast_shadow = 0
+rotation_degrees = Vector3(-9, 0, 8)
+
+[node name="RearHeadliner" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.858, 0.86)
+mesh = SubResource("RoofBack")
+cast_shadow = 0
+
+[node name="RearHeader" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.833, 1.23)
+mesh = SubResource("Header")
+cast_shadow = 0
+
+[node name="ParcelShelf" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 1.17)
+mesh = SubResource("ParcelShelf")
+cast_shadow = 0
+
+[node name="TailgateLining" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 1.54)
+mesh = SubResource("HatchLining")
+cast_shadow = 0
+
+[node name="CargoFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.405, 1.11)
+mesh = SubResource("RearFloor")
+cast_shadow = 0
+
+[node name="LeftDoorGlass" type="CSGPolygon3D" parent="."]
+position = Vector3(-0.751, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(0.94, 0.97, 0.69, 1.77, -0.55, 1.77, -0.56, 0.97)
+depth = 0.002
+cast_shadow = 0
+material = SubResource("SideGlassMaterial")
+
+[node name="RightDoorGlass" type="CSGPolygon3D" parent="."]
+position = Vector3(0.751, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+polygon = PackedVector2Array(0.94, 0.97, 0.69, 1.77, -0.55, 1.77, -0.56, 0.97)
+depth = 0.002
+cast_shadow = 0
+material = SubResource("SideGlassMaterial")

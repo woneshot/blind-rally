@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://stages/forest/course/terrain.scn" id="1_nius7"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/road.scn" id="2_wanm6"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/water.scn" id="3_jxrge"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/vegetation.scn" id="4_p65v4"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/roadside.scn" id="5_a73jh"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/bridge.scn" id="6_nypq1"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/barn.scn" id="7_giwkp"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/start_gate.scn" id="8_i2xvc"]
+[ext_resource type="PackedScene" path="res://stages/forest/course/finish_gate.scn" id="9_ff4lv"]
+
+[node name="Course" type="Node3D" unique_id=802559241]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=321194699 instance=ExtResource("1_nius7")]
+
+[node name="RoadAndVerge" type="Node3D" parent="." unique_id=1231124004 instance=ExtResource("2_wanm6")]
+
+[node name="RiversAndFords" type="Node3D" parent="." unique_id=600361481 instance=ExtResource("3_jxrge")]
+
+[node name="Forest" type="Node3D" parent="." unique_id=498132422 instance=ExtResource("4_p65v4")]
+
+[node name="RoadsideProps" type="Node3D" parent="." unique_id=438106057 instance=ExtResource("5_a73jh")]
+
+[node name="Bridge" type="Node3D" parent="." unique_id=316382466 instance=ExtResource("6_nypq1")]
+
+[node name="RedBarn" type="Node3D" parent="." unique_id=1507224638 instance=ExtResource("7_giwkp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.8, 3.919025, -104)
+
+[node name="StartGate" type="Node3D" parent="." unique_id=1225300480 instance=ExtResource("8_i2xvc")]
+
+[node name="FinishGate" type="Node3D" parent="." unique_id=293453944 instance=ExtResource("9_ff4lv")]
+transform = Transform3D(0.94518393, 0, -0.32653832, 0, 1, 0, 0.32653832, 0, 0.94518393, 12.206375, 2.1276007, -3425.5818)

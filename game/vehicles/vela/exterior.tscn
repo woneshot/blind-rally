@@ -1,0 +1,650 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.57, 0.083, 0.035, 1)
+roughness = 0.36
+metallic = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Trim"]
+albedo_color = Color(0.063, 0.077, 0.075, 1)
+roughness = 0.66
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.029, 0.033, 0.032, 1)
+roughness = 0.96
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.28, 0.33, 0.34, 1)
+roughness = 0.54
+metallic = 0.58
+
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+albedo_color = Color(0.88, 0.78, 0.61, 1)
+roughness = 0.29
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Tail"]
+albedo_color = Color(0.63, 0.06, 0.033, 1)
+roughness = 0.38
+metallic = 0
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.22, 0.30, 0.33, 1)
+roughness = 0.24
+metallic = 0.24
+
+[sub_resource type="BoxMesh" id="Floor"]
+material = SubResource("Trim")
+size = Vector3(1.28, 0.29, 3.63)
+
+[sub_resource type="BoxMesh" id="Nose"]
+material = SubResource("Paint")
+size = Vector3(1.65, 0.28, 0.39)
+
+[sub_resource type="BoxMesh" id="Sill"]
+material = SubResource("Trim")
+size = Vector3(1.64, 0.09, 1.96)
+
+[sub_resource type="BoxMesh" id="RearHatch"]
+material = SubResource("Paint")
+size = Vector3(1.38, 0.48, 0.18)
+
+[sub_resource type="BoxMesh" id="RearWindow"]
+material = SubResource("Glass")
+size = Vector3(1.5, 0.71, 0.035)
+
+[sub_resource type="BoxMesh" id="RoofSkin"]
+material = SubResource("Paint")
+size = Vector3(1.46, 0.055, 1.85)
+
+[sub_resource type="BoxMesh" id="FrontGlass"]
+material = SubResource("Glass")
+size = Vector3(1.45, 0.9, 0.022)
+
+[sub_resource type="BoxMesh" id="Bumper"]
+material = SubResource("Trim")
+size = Vector3(1.71, 0.13, 0.17)
+
+[sub_resource type="BoxMesh" id="Headlight"]
+material = SubResource("Lamp")
+size = Vector3(0.33, 0.15, 0.046)
+
+[sub_resource type="BoxMesh" id="Taillight"]
+material = SubResource("Tail")
+size = Vector3(0.28, 0.107, 0.037)
+
+[sub_resource type="BoxMesh" id="Grille"]
+material = SubResource("Trim")
+size = Vector3(0.69, 0.105, 0.03)
+
+[sub_resource type="BoxMesh" id="Plate"]
+material = SubResource("Steel")
+size = Vector3(0.4, 0.107, 0.035)
+
+[sub_resource type="BoxMesh" id="Handle"]
+material = SubResource("Trim")
+size = Vector3(0.018, 0.032, 0.126)
+
+[sub_resource type="CylinderMesh" id="Tire"]
+material = SubResource("Rubber")
+top_radius = 0.33
+bottom_radius = 0.33
+height = 0.218
+radial_segments = 40
+
+[sub_resource type="CylinderMesh" id="Rim"]
+material = SubResource("Steel")
+top_radius = 0.224
+bottom_radius = 0.224
+height = 0.026
+radial_segments = 32
+
+[sub_resource type="CylinderMesh" id="Hub"]
+material = SubResource("Trim")
+top_radius = 0.067
+bottom_radius = 0.067
+height = 0.02
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="WheelSlot"]
+material = SubResource("Trim")
+size = Vector3(0.012, 0.023, 0.126)
+
+[node name="Exterior" type="Node3D"]
+
+[node name="Chassis" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.39, -0.19)
+mesh = SubResource("Floor")
+
+[node name="FrontValance" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.63, -1.98)
+mesh = SubResource("Nose")
+
+[node name="RockerSills" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.35, -0.04)
+mesh = SubResource("Sill")
+
+[node name="Hatch" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 1.03, 1.63)
+mesh = SubResource("RearHatch")
+
+[node name="RearQuarterGlass" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 1.51, 1.38)
+mesh = SubResource("RearWindow")
+rotation = Vector3(-0.48, 0, 0)
+
+[node name="RoofSkin" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 1.92, 0.22)
+mesh = SubResource("RoofSkin")
+
+[node name="WindshieldOuter" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 1.38, -0.845)
+rotation = Vector3(0.332, 0, 0)
+mesh = SubResource("FrontGlass")
+
+[node name="LeftSideGlass" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.73, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.94, 0.94, 0.65, 1.82, -1.13, 1.82, -1.66, 0.94)
+depth = 0.025
+material = SubResource("Glass")
+
+[node name="RightSideGlass" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.755, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.94, 0.94, 0.65, 1.82, -1.13, 1.82, -1.66, 0.94)
+depth = 0.025
+material = SubResource("Glass")
+
+[node name="FrontBumper" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.47, -2.17)
+mesh = SubResource("Bumper")
+
+[node name="RearBumper" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.47, 1.81)
+mesh = SubResource("Bumper")
+
+[node name="LeftHeadlight" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.56, 0.68, -2.185)
+mesh = SubResource("Headlight")
+
+[node name="LeftTaillight" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.54, 0.77, 1.76)
+mesh = SubResource("Taillight")
+
+[node name="LeftDoorHandle" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.884, 0.86, 0.5)
+mesh = SubResource("Handle")
+
+[node name="LeftSideSkin" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(2.14, 0.7, 1.96, 0.8, 0.94, 0.88, -0.52, 0.89, -1.65, 0.83, -1.77, 0.67, -1.74, 0.43, -1.49, 0.39, -1.42, 0.59, -1.23, 0.68, -1.01, 0.68, -0.79, 0.58, -0.71, 0.39, 0.72, 0.39, 0.79, 0.57, 1.01, 0.68, 1.28, 0.69, 1.51, 0.58, 1.59, 0.39, 1.95, 0.41)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightHeadlight" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.56, 0.68, -2.185)
+mesh = SubResource("Headlight")
+
+[node name="RightTaillight" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.54, 0.77, 1.76)
+mesh = SubResource("Taillight")
+
+[node name="RightDoorHandle" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.884, 0.86, 0.5)
+mesh = SubResource("Handle")
+
+[node name="RightSideSkin" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(2.14, 0.7, 1.96, 0.8, 0.94, 0.88, -0.52, 0.89, -1.65, 0.83, -1.77, 0.67, -1.74, 0.43, -1.49, 0.39, -1.42, 0.59, -1.23, 0.68, -1.01, 0.68, -0.79, 0.58, -0.71, 0.39, 0.72, 0.39, 0.79, 0.57, 1.01, 0.68, 1.28, 0.69, 1.51, 0.58, 1.59, 0.39, 1.95, 0.41)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="Grille" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.65, -2.204)
+mesh = SubResource("Grille")
+
+[node name="RearPlate" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.71, 1.76)
+mesh = SubResource("Plate")
+
+[node name="FrontLeftTire" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.718, 0.33, -1.15)
+mesh = SubResource("Tire")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontLeftRim" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.827, 0.33, -1.15)
+mesh = SubResource("Rim")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontLeftHub" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.85, 0.33, -1.15)
+mesh = SubResource("Hub")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontLeftVent0" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.33, -1.019)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.0, 0, 0)
+
+[node name="FrontLeftVent1" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.43242, -1.06832)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.8975979010256552, 0, 0)
+
+[node name="FrontLeftVent2" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.45772, -1.17915)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-1.7951958020513104, 0, 0)
+
+[node name="FrontLeftVent3" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.38684, -1.26803)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-2.6927937030769655, 0, 0)
+
+[node name="FrontLeftVent4" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.27316, -1.26803)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-3.5903916041026207, 0, 0)
+
+[node name="FrontLeftVent5" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.20228, -1.17915)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-4.487989505128276, 0, 0)
+
+[node name="FrontLeftVent6" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.22758, -1.06832)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-5.385587406153931, 0, 0)
+
+[node name="FrontRightTire" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.718, 0.33, -1.15)
+mesh = SubResource("Tire")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontRightRim" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.827, 0.33, -1.15)
+mesh = SubResource("Rim")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontRightHub" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.85, 0.33, -1.15)
+mesh = SubResource("Hub")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="FrontRightVent0" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.33, -1.019)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.0, 0, 0)
+
+[node name="FrontRightVent1" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.43242, -1.06832)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.8975979010256552, 0, 0)
+
+[node name="FrontRightVent2" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.45772, -1.17915)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-1.7951958020513104, 0, 0)
+
+[node name="FrontRightVent3" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.38684, -1.26803)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-2.6927937030769655, 0, 0)
+
+[node name="FrontRightVent4" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.27316, -1.26803)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-3.5903916041026207, 0, 0)
+
+[node name="FrontRightVent5" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.20228, -1.17915)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-4.487989505128276, 0, 0)
+
+[node name="FrontRightVent6" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.22758, -1.06832)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-5.385587406153931, 0, 0)
+
+[node name="RearLeftTire" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.718, 0.33, 1.11)
+mesh = SubResource("Tire")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearLeftRim" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.827, 0.33, 1.11)
+mesh = SubResource("Rim")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearLeftHub" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.85, 0.33, 1.11)
+mesh = SubResource("Hub")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearLeftVent0" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.33, 1.241)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.0, 0, 0)
+
+[node name="RearLeftVent1" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.43242, 1.19168)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.8975979010256552, 0, 0)
+
+[node name="RearLeftVent2" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.45772, 1.08085)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-1.7951958020513104, 0, 0)
+
+[node name="RearLeftVent3" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.38684, 0.99197)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-2.6927937030769655, 0, 0)
+
+[node name="RearLeftVent4" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.27316, 0.99197)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-3.5903916041026207, 0, 0)
+
+[node name="RearLeftVent5" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.20228, 1.08085)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-4.487989505128276, 0, 0)
+
+[node name="RearLeftVent6" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.843, 0.22758, 1.19168)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-5.385587406153931, 0, 0)
+
+[node name="RearRightTire" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.718, 0.33, 1.11)
+mesh = SubResource("Tire")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearRightRim" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.827, 0.33, 1.11)
+mesh = SubResource("Rim")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearRightHub" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.85, 0.33, 1.11)
+mesh = SubResource("Hub")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="RearRightVent0" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.33, 1.241)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.0, 0, 0)
+
+[node name="RearRightVent1" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.43242, 1.19168)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-0.8975979010256552, 0, 0)
+
+[node name="RearRightVent2" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.45772, 1.08085)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-1.7951958020513104, 0, 0)
+
+[node name="RearRightVent3" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.38684, 0.99197)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-2.6927937030769655, 0, 0)
+
+[node name="RearRightVent4" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.27316, 0.99197)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-3.5903916041026207, 0, 0)
+
+[node name="RearRightVent5" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.20228, 1.08085)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-4.487989505128276, 0, 0)
+
+[node name="RearRightVent6" type="MeshInstance3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.843, 0.22758, 1.19168)
+mesh = SubResource("WheelSlot")
+rotation = Vector3(-5.385587406153931, 0, 0)
+
+[node name="LeftBeltLine" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.97, 0.87, 0.94, 0.97, -1.68, 0.97, -1.72, 0.87)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="LeftFrontPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.98, 0.94, 0.68, 1.84, 0.57, 1.88, 0.84, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="LeftCenterPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-0.17, 0.94, -0.17, 1.85, -0.28, 1.85, -0.28, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="LeftRearPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-1.66, 0.94, -1.13, 1.84, -1.03, 1.84, -1.52, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="LeftRoofRail" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.7, 1.8, 0.66, 1.89, -1.16, 1.89, -1.13, 1.8)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="LeftRearCorner" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(-0.79, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-1.65, 0.85, -1.79, 0.83, -1.79, 1.17, -1.58, 1.25, -1.45, 0.98)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightBeltLine" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.97, 0.87, 0.94, 0.97, -1.68, 0.97, -1.72, 0.87)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightFrontPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.98, 0.94, 0.68, 1.84, 0.57, 1.88, 0.84, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightCenterPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-0.17, 0.94, -0.17, 1.85, -0.28, 1.85, -0.28, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightRearPillar" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-1.66, 0.94, -1.13, 1.84, -1.03, 1.84, -1.52, 0.94)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightRoofRail" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(0.7, 1.8, 0.66, 1.89, -1.16, 1.89, -1.13, 1.8)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="RightRearCorner" type="CSGPolygon3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0.87, 0, 0)
+rotation = Vector3(0, 1.57079632679, 0)
+polygon = PackedVector2Array(-1.65, 0.85, -1.79, 0.83, -1.79, 1.17, -1.58, 1.25, -1.45, 0.98)
+depth = 0.08
+material = SubResource("Paint")
+
+[node name="TailClosure" type="CSGBox3D" parent="."]
+layers = 8
+cast_shadow = 0
+position = Vector3(0, 0.78, 1.69)
+size = Vector3(1.62, 0.58, 0.16)
+material = SubResource("Paint")
