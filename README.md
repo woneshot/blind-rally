@@ -31,7 +31,7 @@ godot --path game
 ```powershell
 Push-Location game
 godot --headless --export-pack "Windows Desktop" "build/Rally.pck"
-Copy-Item "$env:APPDATA\Godot\export_templates.7.2.stable\windows_release_x86_64.exe" "build/Rally.exe"
+Copy-Item "$env:APPDATA\Godot\export_templates\4.7.2.stable\windows_release_x86_64.exe" "build/Rally.exe"
 Pop-Location
 ```
 
